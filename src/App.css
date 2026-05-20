@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-purple: #6C25FF;
+  --primary-hover: #5a1de0;
+  --secondary-purple: #CEBDF8;
+  --secondary-hover: #bda6f5;
+  --text-dark: #1D2226;
+  --text-muted: #8E8E8E;
+  --border-gray: #CBCBCB;
+  --bg-gray: #F4F4F4;
+  --canvas-bg: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-gray);
+  /* Flexbox to perfectly center the mobile app on the desktop screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Premium UX: Subtle page entrance animation */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page {
+  animation: fadeSlideUp 0.4s ease-out forwards;
+}

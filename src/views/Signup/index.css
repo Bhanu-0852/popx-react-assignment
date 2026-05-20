@@ -1,0 +1,177 @@
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 20px 20px 20px;
+  height: 100%;
+}
+
+.signup-container h1 {
+  font-size: 28px;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+  line-height: 1.2;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  flex: 1;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group input {
+  padding: 16px;
+  border: 1px solid var(--border-gray);
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  background-color: transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 3px rgba(108, 37, 255, 0.1);
+}
+
+.input-group label {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  background: var(--canvas-bg);
+  padding: 0 5px;
+  font-size: 12px;
+  color: var(--primary-purple);
+  font-weight: 500;
+}
+
+.input-group span,
+.radio-title span {
+  color: #D32F2F; 
+  margin-left: 2px;
+}
+/* ========================================
+ERROR MESSAGE STYLES
+======================================== */
+.error-message {
+  color: #D32F2F;
+  font-size: 11px;
+  margin-top: 6px;
+  margin-left: 2px;
+  font-weight: 500;
+  animation: fadeSlideUp 0.2s ease-out forwards;
+}
+
+.input-group.has-error input {
+  border-color: #D32F2F;
+}
+
+.input-group.has-error label {
+  color: #D32F2F;
+}
+
+.input-group.has-error input:focus {
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+}
+
+/* ========================================
+RADIO BUTTONS
+======================================== */
+.radio-group {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.radio-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.radio-options {
+  display: flex;
+  gap: 30px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.radio-label input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-radio {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border-gray);
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.radio-label input:checked + .custom-radio {
+  border-color: var(--primary-purple);
+}
+
+.radio-label input:checked + .custom-radio::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--primary-purple);
+  border-radius: 50%;
+}
+
+/* ========================================
+DYNAMIC BUTTON STATES (SECURITY FEATURE)
+======================================== */
+.signup-action {
+  margin-top: auto; 
+  padding-top: 30px;
+  padding-bottom: 10px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--border-gray); /* Locked Gray state */
+  color: rgba(255, 255, 255, 0.7);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+}
+
+.btn-primary.active {
+  background-color: var(--primary-purple); /* Unlocked Purple State */
+  color: #FFF;
+  cursor: pointer;
+}
+
+.btn-primary.active:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0px 4px 12px rgba(108, 37, 255, 0.3);
+}
